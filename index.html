@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة العملاء</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="theme.js" defer></script>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <div class="header-title">
+                <h1>إدارة العملاء</h1>
+                <a href="stats.html" class="nav-link">الإحصائيات</a>
+                <a href="settings.html" class="nav-link">الإعدادات</a>
+            </div>
+            <div class="header-actions">
+                <input type="search" id="searchInput" placeholder="ابحث بالاسم أو الكود...">
+                <input type="search" id="phoneSearchInput" placeholder="ابحث بالهاتف...">
+                <select id="sortOptions" class="btn">
+                    <option value="date_desc">فرز حسب: الأحدث أولاً</option>
+                    <option value="name_asc">فرز حسب: الاسم (أ-ي)</option>
+                </select>
+                <button id="importBtn" class="btn">استيراد CSV</button>
+                <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+                <button id="exportBtn" class="btn">تصدير CSV</button>
+                <button id="addClientBtn" class="btn btn-primary">إضافة عميل +</button>                
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div id="clientsGrid" class="clients-grid">
+            <!-- بطاقات العملاء ستظهر هنا -->
+        </div>
+        <p id="noClientsMessage" class="hidden">لا يوجد عملاء لعرضهم. قم بإضافة عميل جديد.</p>
+    </main>
+
+    <!-- Modal لإضافة أو تعديل عميل -->
+    <div id="formModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modalTitle">إضافة عميل جديد</h2>
+            <form id="clientForm">
+                <input type="hidden" id="clientId">
+                <div class="form-group">
+                    <label for="name">الاسم الكامل</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="code">كود العميل</label>
+                    <input type="text" id="code" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">رقم الهاتف</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="address">العنوان</label>
+                    <input type="text" id="address">
+                </div>
+                <div class="form-group">
+                    <label for="location">رابط الموقع (Google Maps)</label>
+                    <input type="url" id="location">
+                </div>
+                <div class="form-group">
+                    <label for="type">نوع العميل</label>
+                    <select id="type">
+                        <option value="فرد" selected>فرد</option>
+                        <option value="شركة">شركة</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="notes">ملاحظات</label>
+                    <textarea id="notes" rows="4" placeholder="أضف أي ملاحظات إضافية هنا..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="paymentType">نوع الدفع</label>
+                    <select id="paymentType">
+                        <option value="كاش">كاش</option>
+                        <option value="شيك">شيك</option>
+                        <option value="رابط لينك">رابط لينك</option>
+                        <option value="ت.بنكي">ت.بنكي</option>
+                        <option value="كي نت">كي نت</option>
+                        <option value="يراجع الشركة">يراجع الشركة</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">حفظ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal لعرض تفاصيل العميل -->
+    <div id="viewModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="viewName"></h2>
+            <div class="client-details">
+                <p><strong>الكود:</strong> <span id="viewCode"></span></p>
+                <p><strong>الهاتف:</strong> <span id="viewPhone"></span></p>
+                <p><strong>العنوان:</strong> <span id="viewAddress"></span></p>
+                <p><strong>نوع الدفع:</strong> <span id="viewPaymentType"></span></p>
+                <p><strong>الملاحظات:</strong> <span id="viewNotes"></span></p>
+            </div>
+            <a id="viewLocation" href="#" target="_blank" class="btn btn-secondary">عرض الموقع على الخريطة</a>
+        </div>
+    </div>
+
+    <!-- Modal لتأكيد الحذف -->
+    <div id="deleteConfirmModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>تأكيد الحذف</h2>
+            <p>هل أنت متأكد من أنك تريد حذف هذا العميل؟ لا يمكن التراجع عن هذا الإجراء.</p>
+            <div class="confirm-actions">
+                <button id="cancelDeleteBtn" class="btn">إلغاء</button>
+                <button id="confirmDeleteBtn" class="btn btn-danger">تأكيد الحذف</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
